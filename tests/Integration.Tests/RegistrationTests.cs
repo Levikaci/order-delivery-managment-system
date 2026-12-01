@@ -19,6 +19,19 @@ public sealed class RegistrationTests : IDisposable
     private static Task<HttpResponseMessage> Register(HttpClient c, string login, string password = "Strong-pass-42", string name = "Анна Новикова") =>
         c.PostAsync("/api/auth/register", Json($$"""{"name":"{{name}}","phone":"+7 900 123-45-67","login":"{{login}}","password":"{{password}}"}"""));
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData(null)]
+    public async Task Registration_WithoutPhone_IsRejected(string? phone)
+    {
+        var anon = New().CreateClient();
+        var body = new System.Text.Json.Nodes.JsonObject { ["name"] = "Анна", ["phone"] = phone, ["login"] = "no.phone", ["password"] = "Strong-pass-42" };
+        var r = await anon.PostAsync("/api/auth/register", Json(body.ToJsonString()));
+        Assert.Equal(HttpStatusCode.BadRequest, r.StatusCode);
+        Assert.Equal("INVALID_PHONE", (await Body(r))["errorCode"]!.ToString());
+    }
+
     [Fact]
     public async Task NewClient_CanRegister_AndImmediatelyWork()
     {

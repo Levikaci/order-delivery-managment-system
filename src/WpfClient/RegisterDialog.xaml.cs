@@ -16,6 +16,7 @@ public partial class RegisterDialog : Window
     {
         Error.Text = "";
         if (NameBox.Text.Trim().Length == 0) { Error.Text = "Укажите имя"; NameBox.Focus(); return; }
+        if (PhoneBox.Text.Trim().Length == 0) { Error.Text = "Укажите телефон"; PhoneBox.Focus(); return; }
         if (LoginBox.Text.Trim().Length == 0) { Error.Text = "Укажите логин"; LoginBox.Focus(); return; }
         if (PasswordBox.Password != RepeatBox.Password) { Error.Text = "Пароли не совпадают"; RepeatBox.Focus(); return; }
         Ok.IsEnabled = false;

@@ -321,6 +321,7 @@ public class Store : IDisposable
     public (Session? me, string? error) RegisterClient(RegisterRequest? r)
     {
         if (r is null) return (null, "INVALID_REQUEST");
+        if (string.IsNullOrWhiteSpace(r.Phone)) return (null, "INVALID_PHONE");
         if ((CustomerRules.ValidateName(r.Name) ?? CustomerRules.ValidatePhone(r.Phone)) is { } e) return (null, e);
         if (ValidateLogin(r.Login) is { } le) return (null, le);
         if (string.IsNullOrEmpty(r.Password)) return (null, "WEAK_PASSWORD");

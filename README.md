@@ -200,7 +200,7 @@ dotnet test OrderDeliveryManagementSystem.sln
 | Метод | Endpoint | Что делает |
 |---|---|---|
 | POST | `/api/auth/login`, `/api/auth/logout` | вход / выход (сессии хранятся в PostgreSQL и переживают перезапуск, 12 часов); после 5 неудачных попыток с одного адреса — `429 TOO_MANY_ATTEMPTS` |
-| POST | `/api/auth/register` | регистрация клиента (`name`, `phone`, `login`, `password`), сразу возвращает токен; `409 LOGIN_TAKEN`, `400 INVALID_LOGIN` / `WEAK_PASSWORD`, `403 REGISTRATION_DISABLED`, `429 TOO_MANY_REGISTRATIONS` |
+| POST | `/api/auth/register` | регистрация клиента (`name`, `phone` — обязателен, `login`, `password`), сразу возвращает токен; `409 LOGIN_TAKEN`, `400 INVALID_PHONE` / `INVALID_LOGIN` / `WEAK_PASSWORD`, `403 REGISTRATION_DISABLED`, `429 TOO_MANY_REGISTRATIONS` |
 | POST | `/api/auth/password` | смена своего пароля (`oldPassword`, `newPassword` ≥ 8 символов); остальные сессии пользователя завершаются |
 | GET | `/api/auth/me`, `/api/state` | текущий пользователь; данные для UI (фильтруются по роли) |
 | GET | `/api/health` | проверка живости |

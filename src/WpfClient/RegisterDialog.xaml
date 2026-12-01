@@ -7,7 +7,7 @@
         <TextBlock Text="После регистрации вход выполнится автоматически" Style="{StaticResource MutedText}" Margin="0,4,0,0" TextWrapping="Wrap"/>
         <TextBlock Text="ИМЯ" Style="{StaticResource FieldLabel}" Margin="0,18,0,6"/>
         <TextBox x:Name="NameBox"/>
-        <TextBlock Text="ТЕЛЕФОН (НЕОБЯЗАТЕЛЬНО)" Style="{StaticResource FieldLabel}"/>
+        <TextBlock Text="ТЕЛЕФОН" Style="{StaticResource FieldLabel}"/>
         <TextBox x:Name="PhoneBox"/>
         <TextBlock Text="ЛОГИН" Style="{StaticResource FieldLabel}"/>
         <TextBox x:Name="LoginBox"/>

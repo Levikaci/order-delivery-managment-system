@@ -143,7 +143,7 @@ public class StartupConfigTests
         Assert.Contains("ASPNETCORE_ENVIRONMENT: Production", prod);
 
         var dev = File.ReadAllText(Path.Combine(root, "docker-compose.yml"));
-        Assert.Contains("127.0.0.1:${DB_PORT:-5432}:5432", dev);   // локально — только на loopback
+        Assert.Contains("127.0.0.1:5433:5432", dev);   // локально — только на loopback
     }
 
     [Fact]

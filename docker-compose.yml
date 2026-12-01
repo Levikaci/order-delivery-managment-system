@@ -2,14 +2,14 @@
 # Для сервера используйте docker-compose.prod.yml (см. README, раздел «Рабочее развёртывание»).
 services:
   db:
-    image: postgres:16
+    image: postgres:17
     environment:
       POSTGRES_DB: delivery
       POSTGRES_USER: delivery
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-delivery}
     ports:
       # для запуска API и тестов вне Docker (dotnet run / dotnet test); снаружи машины база недоступна
-      - "127.0.0.1:${DB_PORT:-5432}:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
